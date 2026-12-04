@@ -16,7 +16,7 @@ A private video library for coaches at [Evolve Strong Fitness](https://evolvestr
 - Tags page (all coaches) — add and rename tags used across the catalog
 - Admin page — invite and manage users, manage tags, browse all videos with thumbnails
   - **Duplicate detection** — toggle to group movements sharing a name for easy review
-  - **Soft delete / archive** — movements are hidden not destroyed; restore any time via SQL
+  - **Soft delete / archive** — movements are hidden not destroyed; restore any time via SQL ([admin notes](docs/superpowers/troubleshooting.md))
   - **Bulk archive** — checkbox rows and archive in one action
 - Mobile-responsive design
 

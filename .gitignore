@@ -8,3 +8,4 @@ playwright-report/
 test-results/
 tests/helpers/.auth/
 
+.playwright-mcp/

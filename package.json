@@ -20,7 +20,7 @@
   "homepage": "https://github.com/tomirish/evolve.coaches#readme",
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@supabase/supabase-js": "^2.120.0"
   }
 }

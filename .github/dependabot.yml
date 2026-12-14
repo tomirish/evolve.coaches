@@ -3,6 +3,8 @@ version: 2
 # after a release before Dependabot opens a PR, so a hijacked release is usually caught and pulled
 # before the PR-review routine could merge it (2026: axios live ~1.5-3 h, TanStack, the Trivy and
 # actions-cool tag hijacks). Security updates for known vulnerabilities ignore cooldown and arrive at once.
+# github-actions accept no semver-major-days (GitHub rejects the whole file over it and keeps using an
+# older config: it did from 2026-11-21 to 2026-12-14), so those entries wait 7 days for every update.
 
 updates:
   - package-ecosystem: github-actions
@@ -11,8 +13,7 @@ updates:
       interval: weekly
       day: monday
     cooldown:
-      default-days: 3
-      semver-major-days: 7
+      default-days: 7
     labels: [dependencies]
     # One PR for all action bumps — codeql-action pins init/analyze as two
     # steps, and separate per-step PRs create a version mismatch CodeQL rejects

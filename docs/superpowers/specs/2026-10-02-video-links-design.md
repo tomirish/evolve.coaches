@@ -1,7 +1,7 @@
 # Video Links — Design
 
 **Date:** 2026-10-02
-**Status:** Approved in conversation, awaiting spec review
+**Status:** Built. Since 2026-10-04 the NAS no longer polls every 5 minutes as described below: it listens for a database notification (see `CLAUDE.md`).
 
 ## Goal
 

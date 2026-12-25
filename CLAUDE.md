@@ -108,10 +108,10 @@ A private internal video index for coaches at Evolve Strong Fitness. Coaches log
 5. **Agree on "done" before starting** — make sure we both know what the finished state looks like before writing any code.
 6. **Track decisions, not just code** — when we choose an approach (or rule one out), log the reasoning in CLAUDE.md so future-us understands why.
 7. **The live site is always clean** — deploys only happen from green pipelines. A broken commit on `main` is tolerable (the site keeps serving the last good deploy); fix forward promptly rather than rewriting history.
-8. **Verify before writing** — when working with schemas, APIs, or anything structural, query the actual state first using the Supabase MCP connector. Never guess at types, column names, or structure. Stop, inspect, then write the correct thing once. Use `mcp__supabase__list_tables` and `mcp__supabase__execute_sql` proactively — not just when something breaks.
+8. **Verify before writing** — when working with schemas, APIs, or anything structural, query the actual state first using the Supabase MCP connector. Never guess at types, column names, or structure. Stop, inspect, then write the correct thing once. Use the connector's `list_tables` and `execute_sql` proactively — not just when something breaks.
 9. **UI should teach itself** — if a feature needs explanation, the UI isn't clear enough yet. Fix the label, placeholder, or layout before reaching for a tooltip or help page. A help page is an admission of a UX failure.
 10. **Simplicity is the goal, not a constraint** — always ask whether a feature can be simpler. The right amount of UI is the minimum a coach needs to succeed on their own.
-11. **Hookify verification rule active** — `.claude/hookify.require-verification.local.md` fires on every stop event. It requires running `source ~/.zshrc && npm test` and visually confirming UI changes before claiming work is done. Do not dismiss it.
+11. **Hookify verification rule** — `.claude/hookify.require-verification.md` (local, not committed) asks for `source ~/.zshrc && npm test` and a visual check of UI changes before claiming work is done. Hookify only loads `*.local.md` files, so it does not fire on its own at present. Do not dismiss it.
 
 ## Security
 
@@ -163,5 +163,3 @@ Run through the auth/ownership checklist above for every new or modified Edge Fu
 - `npm install` to get dependencies
 - `npm test` to run the full Playwright suite (uses `op run` to inject secrets from 1Password; CI instead reads the same four test logins from GitHub Actions secrets — `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `COACH_EMAIL`, `COACH_PASSWORD` — and runs `npx playwright test`. Rotate a test login: update 1Password and the matching secret)
 - `python3 -m http.server 8080` to preview the site — **kill it when done** (`kill $(lsof -ti :8080)`); leaving it running exposes the repo to the LAN
-- `/commit` to create a commit — uses commit-commands plugin to auto-generate a message matching repo style
-
